@@ -48,6 +48,7 @@
     }).join("");
   }
 
+  function countWord(n){ return n===1?"حكاية":n===2?"حكايتين":(n>=3&&n<=10?ar(n)+" حكايات":ar(n)+" حكاية"); }
   function viewDay(){
     var k=key(state.m,state.d), evs=BY[k]||[];
     var isToday=(state.m===today.m&&state.d===today.d);
@@ -55,8 +56,8 @@
     var years=evs.map(function(e){return e.y;});
     var meta=[];
     if(wd) meta.push(wd);
-    meta.push(evs.length ? ar(evs.length)+(evs.length===1?" حكاية":" حكايات") : "مفيش حكايات مسجّلة");
-    if(years.length>1) meta.push(ar(Math.min.apply(null,years))+" ← "+ar(Math.max.apply(null,years)));
+    meta.push(evs.length ? countWord(evs.length) : "مفيش حكايات مسجّلة");
+    if(years.length>1) meta.push("من "+ar(Math.min.apply(null,years))+" لـ"+ar(Math.max.apply(null,years)));
     var html='<div class="wrap">';
     html+='<div class="dayhead"><div class="kick">'+(isToday?"النهاردة في مصر":"في مصر، يوم")+'</div>'+
       '<div class="dline"><span class="dnum">'+ar(state.d)+'</span><span class="dmon">'+MONTHS[state.m-1]+'</span></div>'+
