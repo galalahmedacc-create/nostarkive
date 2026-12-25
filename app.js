@@ -52,11 +52,18 @@
     var k=key(state.m,state.d), evs=BY[k]||[];
     var isToday=(state.m===today.m&&state.d===today.d);
     var wd = isToday ? WD[now.getDay()] : "";
+    var years=evs.map(function(e){return e.y;});
+    var meta=[];
+    if(wd) meta.push(wd);
+    meta.push(evs.length ? ar(evs.length)+(evs.length===1?" حكاية":" حكايات") : "مفيش حكايات مسجّلة");
+    if(years.length>1) meta.push(ar(Math.min.apply(null,years))+" ← "+ar(Math.max.apply(null,years)));
     var html='<div class="wrap">';
-    html+='<div class="dayhead"><div class="dayline"><div><div class="dnum">'+ar(state.d)+'</div><div class="dmon">'+MONTHS[state.m-1]+'</div></div>'+
-      '<div style="text-align:left"><div class="dweek">'+(wd||"&nbsp;")+'</div><div class="dcount">'+(evs.length? ar(evs.length)+(evs.length===1?" حدث":" أحداث") : "مفيش أحداث مسجّلة")+'</div></div></div></div>';
+    html+='<div class="dayhead"><div class="kick">'+(isToday?"النهاردة في مصر":"في مصر، يوم")+'</div>'+
+      '<div class="dline"><span class="dnum">'+ar(state.d)+'</span><span class="dmon">'+MONTHS[state.m-1]+'</span></div>'+
+      '<div class="dmeta">'+meta.join(' <i>·</i> ')+'</div></div>';
     html+='<div class="daynav"><button id="prevDay"><span class="arw">›</span> اليوم اللي فات</button>'+'<button id="goToday" style="'+(isToday?"opacity:.45":"")+'">النهاردة</button>'+'<button id="nextDay">اليوم اللي بعده <span class="arw">‹</span></button></div>';
     if(evs.length){
+      html+='<p class="lede">اللي حصل في اليوم ده في مصر، من الأحدث للأقدم. كل سطر وراه مصدره.</p>';
       html+='<div>'+evs.map(function(e){return eventHTML(e,false);}).join("")+'</div>';
     }else{
       html+='<div class="empty"><b>مفيش حاجة موثقة لليوم ده لسه.</b><span>الأرشيف بيتبني يوم بيوم، ومش بنكتب حكاية مش متأكدين منها. لو اليوم ده مش فاضي في الحقيقة، فهو فاضي في الأرشيف لحد دلوقتي بس.</span></div>';
@@ -91,8 +98,8 @@
     html+='<div class="mchips">'+MONTHS.map(function(nm,i){return '<button data-m="'+(i+1)+'" class="'+(i+1===m?"on":"")+'">'+nm+'</button>';}).join("")+'</div>';
     html+='<div class="wd">'+["ح","ن","ث","ر","خ","ج","س"].map(function(x){return '<span>'+x+'</span>';}).join("")+'</div>';
     html+='<div class="grid">';
-    var first=new Date(2024,m-1,1).getDay();
-    var lead=(first+1)%7;
+    var first=new Date(now.getFullYear(),m-1,1).getDay();
+    var lead=first;
     for(var i=0;i<lead;i++) html+='<div></div>';
     for(var d=1;d<=DIM[m-1];d++){
       var k=key(m,d), cls="g"+(COUNT[k]?" has":"")+((m===today.m&&d===today.d)?" today":"")+((m===state.m&&d===state.d)?" sel":"");
