@@ -1,0 +1,18 @@
+{
+  "name": "Nostarkive — أرشيف مصر",
+  "short_name": "Nostarkive",
+  "description": "إيه اللي حصل في مصر في كل يوم من أيام السنة، من ١٩٧٠ لحد النهاردة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3ebdc",
+  "theme_color": "#f3ebdc",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
