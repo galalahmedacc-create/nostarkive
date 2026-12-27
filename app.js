@@ -21,7 +21,7 @@
 
   function nextDay(m,d){ d++; if(d>DIM[m-1]){d=1;m++;if(m>12)m=1;} return {m:m,d:d}; }
   function prevDay(m,d){ d--; if(d<1){m--;if(m<1)m=12;d=DIM[m-1];} return {m:m,d:d}; }
-  function srcUrl(s){ return "https://en.wikipedia.org/wiki/"+encodeURI(s); }
+  function srcUrl(e){ return e.u || ("https://en.wikipedia.org/wiki/"+encodeURI(e.s)); }
 
   function eventHTML(e, showDate){
     var c=CATS[e.c]||{name:e.c};
@@ -30,7 +30,7 @@
       '<div class="evt-top"><span class="yr">'+e.y+'</span><span class="cat">'+c.name+'</span>'+dateBit+'</div>'+
       '<h3>'+esc(e.t)+'</h3>'+
       '<p>'+esc(e.x)+'</p>'+
-      '<a class="src" href="'+srcUrl(e.s)+'" target="_blank" rel="noopener">المصدر ↗</a>'+
+      '<a class="src" href="'+srcUrl(e)+'" target="_blank" rel="noopener">المصدر ↗</a>'+
     '</article>';
   }
 
