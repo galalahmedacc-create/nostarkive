@@ -100,3 +100,13 @@ main{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 20px 28
 .tab.on{color:var(--accent)}
 .tab span{letter-spacing:.02em}
 footer.foot{margin:34px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--muted);line-height:1.9}
+
+/* ---- screen / everyday layer ---- */
+.screen{margin:26px 0 0;border-top:1.5px solid var(--ink);padding-top:12px}
+.screen .sec-h{margin-bottom:8px}
+.sc{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--ink-2)}
+.sc:last-of-type{border-bottom:0}
+.sc .yr{font-size:13.5px}
+.sc .k{font-size:10px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);padding:1px 6px;line-height:1.6}
+.sc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.sc a:active{color:var(--accent)}

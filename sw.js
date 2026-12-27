@@ -1,5 +1,5 @@
-var CACHE = 'nostarkive-v17';
-var ASSETS = ['./','./index.html','./style.css?v=16','./app.js?v=16','./data.js?v=16','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+var CACHE = 'nostarkive-v18';
+var ASSETS = ['./','./index.html','./style.css?v=17','./app.js?v=17','./data.js?v=17','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS);}).then(function(){return self.skipWaiting();}));
 });

@@ -9,8 +9,10 @@
   function haptic(){try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
-  var BY={}, COUNT={};
+  var BY={}, COUNT={}, SCR={};
   EVENTS.forEach(function(e){ (BY[e.d]=BY[e.d]||[]).push(e); COUNT[e.d]=(COUNT[e.d]||0)+1; });
+  (typeof SCREEN!=="undefined"?SCREEN:[]).forEach(function(x){ (SCR[x.d]=SCR[x.d]||[]).push(x); });
+  Object.keys(SCR).forEach(function(k){ SCR[k].sort(function(a,b){return a.y-b.y;}); });
   Object.keys(BY).forEach(function(k){ BY[k].sort(function(a,b){return b.y-a.y;}); });
 
   var now=new Date();
@@ -67,8 +69,15 @@
       html+='<p class="lede">اللي حصل في اليوم ده في مصر، من الأحدث للأقدم. كل سطر وراه مصدره.</p>';
       html+='<div>'+evs.map(function(e){return eventHTML(e,false);}).join("")+'</div>';
     }else{
-      html+='<div class="empty"><b>مفيش حاجة موثقة لليوم ده لسه.</b><span>الأرشيف بيتبني يوم بيوم، ومش بنكتب حكاية مش متأكدين منها. لو اليوم ده مش فاضي في الحقيقة، فهو فاضي في الأرشيف لحد دلوقتي بس.</span></div>';
+      var hasScr=(SCR[k]||[]).length>0;
+      html+='<div class="empty"><b>مفيش حكاية موثقة لليوم ده لسه.</b><span>'+(hasScr?"الأرشيف بيتبني يوم بيوم، ومش بنكتب حكاية مش متأكدين منها. اللي عندنا في اليوم ده هو اللي كان على الشاشة، تحت.":"الأرشيف بيتبني يوم بيوم، ومش بنكتب حكاية مش متأكدين منها. لو اليوم ده مش فاضي في الحقيقة، فهو فاضي في الأرشيف لحد دلوقتي بس.")+'</span></div>';
       html+='<div class="near"><h4>أيام قريبة فيها حكايات</h4><div class="nearlist">'+nearestDays(state.m,state.d)+'</div></div>';
+    }
+    var scr=SCR[k]||[];
+    if(scr.length){
+      html+='<div class="screen"><h4 class="sec-h">على الشاشة وفي الراديو</h4>'+scr.map(function(x){
+        return '<div class="sc"><span class="yr">'+x.y+'</span><span class="k">'+(x.k==="song"?"أغنية":"فيلم")+'</span><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a></div>';
+      }).join("")+'</div>';
     }
     html+=installHTML();
     html+='<footer class="foot">نوستاركيف · أرشيف مصري من ١٩٧٠ لحد النهاردة.<br>كل حدث مكتوب هنا له مصدر مفتوح، والأيام الفاضية بتفضل فاضية لحد ما نلاقي حقيقة تستاهل تتكتب.</footer>';
