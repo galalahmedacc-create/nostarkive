@@ -75,7 +75,7 @@
     }
     var scr=SCR[k]||[];
     if(scr.length){
-      html+='<div class="screen"><h4 class="sec-h">على الشاشة</h4>'+scr.map(function(x){
+      html+='<div class="screen"><h4 class="sec-h">على الشاشة</h4><p class="scnote">أفلام اتعرضت في اليوم ده في مصر.</p>'+scr.map(function(x){
         return '<div class="sc"><span class="yr">'+x.y+'</span><span class="k">'+(x.k==="song"?"أغنية":"فيلم")+'</span><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a></div>';
       }).join("")+'</div>';
     }

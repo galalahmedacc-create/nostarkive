@@ -110,3 +110,5 @@ footer.foot{margin:34px 0 0;padding-top:12px;border-top:1px solid var(--rule);fo
 .sc .k{font-size:10px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--rule);padding:1px 6px;line-height:1.6}
 .sc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
 .sc a:active{color:var(--accent)}
+
+.scnote{font-size:12px;color:var(--muted);margin:-2px 0 10px;line-height:1.7}
