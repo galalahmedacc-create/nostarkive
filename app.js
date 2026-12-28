@@ -79,6 +79,14 @@
         return '<div class="sc"><span class="yr">'+x.y+'</span><span class="k">'+(x.k==="song"?"أغنية":"فيلم")+'</span><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a></div>';
       }).join("")+'</div>';
     }
+    var fy=[]; evs.forEach(function(e){ if(FX[e.y]!=null && fy.indexOf(e.y)<0) fy.push(e.y); });
+    scr.forEach(function(x){ if(FX[x.y]!=null && fy.indexOf(x.y)<0) fy.push(x.y); });
+    fy.sort(function(a,b){return b-a;});
+    if(fy.length){
+      html+='<div class="fx"><h4 class="sec-h">الجنيه في السنين دي</h4><p class="fxnote">سعر الدولار الرسمي بالجنيه، متوسط السنة.</p>'+
+        fy.map(function(y){ return '<div class="fxrow"><span class="y">'+y+'</span><span class="v">الدولار = '+FX[y]+' جنيه</span></div>'; }).join('')+
+        '<a class="fxsrc" href="https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=EG" target="_blank" rel="noopener">المصدر: البنك الدولي ↗</a></div>';
+    }
     html+=installHTML();
     html+='<footer class="foot">نوستاركيف · أرشيف مصري من ١٩٧٠ لحد النهاردة.<br>كل حدث مكتوب هنا له مصدر مفتوح، والأيام الفاضية بتفضل فاضية لحد ما نلاقي حقيقة تستاهل تتكتب.</footer>';
     html+='</div>';

@@ -112,3 +112,12 @@ footer.foot{margin:34px 0 0;padding-top:12px;border-top:1px solid var(--rule);fo
 .sc a:active{color:var(--accent)}
 
 .scnote{font-size:12px;color:var(--muted);margin:-2px 0 10px;line-height:1.7}
+
+.fx{margin:26px 0 0;border-top:1px solid var(--rule);padding-top:12px}
+.fx .sec-h{margin-bottom:8px}
+.fxnote{font-size:12px;color:var(--muted);margin:-2px 0 10px;line-height:1.7}
+.fxrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dotted var(--rule);font-size:14px}
+.fxrow:last-of-type{border-bottom:0}
+.fxrow .y{font-variant-numeric:tabular-nums;color:var(--accent);font-size:13px}
+.fxrow .v{color:var(--ink)}
+.fxsrc{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--rule)}
